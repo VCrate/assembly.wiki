@@ -63,3 +63,97 @@ The identifier following `@` must be a register name : `A..L, SP, BP, PC, FG` (c
 > begin:
 > 	mov @r, 1337 ; r is not a register, so L005 is triggered
 > ```
+
+## L006 - Invalid floating number
+
+Floating numbers can only be in base 10. This error can also happened if you put two points.
+
+> Example:
+>
+> ```nasm
+> begin:
+> 	mov @a, 0x2.3 ; not in base 10
+> 	mov @a, 0d12.23.45 ; multiple points
+> ```
+
+# Parser
+
+## P001 - Unknown instruction name
+
+The instruction is not part of the set of instructions. You can get the list of instructions [[here|Instructions]].
+
+> Example:
+>
+> ```nasm
+> begin:
+> 	movv @a, @b ; movv is not a valid instruction
+> ```
+
+## P002 - Expression expected
+
+After a comma, you need an expression.
+
+> Example:
+>
+> ```nasm
+> begin:
+> 	mov @a, @b, ; trailing comma is not allowed
+> ```
+
+## P003 - Expected new line after label
+
+You must continue on a new line after a label declaration.
+
+> Example:
+>
+> ```nasm
+> begin: mov @a, @b ; not allowed
+> ```
+
+## P004 - Unknown directive
+
+This directive is not part of the directive list, you can find the list [[here|Directives]].
+
+> Example:
+>
+> ```nasm
+> # something ; something is not valid
+> ```
+
+## P005 - Invalid Alignment
+
+Alignment directive must be followed by a number power of 2.
+
+> Example:
+>
+> ```nasm
+> # align 5 ; 5 is not a power of 2
+> # align oops ; oops is not a number
+> ```
+
+## P006 - String in expression
+
+Strings can only appears in the data section, you can however use characters literals as numbers in expressions (`1 + "a"` or `1 + 'a'`).
+
+> Example:
+>
+> ```nasm
+> begin:
+> 	mov @a, "hello world" ; string not in data section
+> 	mov @a, "ok" + 2 ; string expression
+> ```
+
+## P007 - Registers not constant
+
+Registers cannot appears in constant expressions. Constants expression are used as displacement, as argument and in the data section.
+
+> Example:
+>
+> ```nasm
+> data:
+> 	db @a ; error, register in data section
+> begin:
+> 	inc @a + 2 ; error, register in constant expression
+> 	lea @a, [@b + @c] ; error, register in displacement
+> ```
+
