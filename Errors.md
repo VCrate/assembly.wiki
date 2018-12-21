@@ -2,7 +2,7 @@
 
 ## L001 - Unknown character
 
-A character not part of the character set has been reached. Makes sure you didn't mistyped.
+A character not part of the character set has been reached. Makes sure you didn't mistype.
 
 > Example:
 >
@@ -36,7 +36,7 @@ A character not part of the character set has been reached. Makes sure you didn'
 > 	mov @A, 0h1234 ; 0h is not a valid prefix, L003 will be triggered
 > ```
 
-## L004 - Invalid symbol  in number
+## L004 - Invalid symbol  in the number
 
 This error happened when a character is not part of the base's set.
 
@@ -55,7 +55,7 @@ This error happened when a character is not part of the base's set.
 
 ## L005 - Invalid register
 
-The identifier following `@` must be a register name : `A..L, SP, BP, PC, FG` (case insensitive).
+The identifier following `@` must be a register name: `A..L, SP, BP, PC, FG` (case insensitive).
 
 > Example:
 >
@@ -66,7 +66,7 @@ The identifier following `@` must be a register name : `A..L, SP, BP, PC, FG` (c
 
 ## L006 - Invalid floating number
 
-Floating numbers can only be in base 10. This error can also happened if you put two points.
+Floating numbers can only be in base 10. This error can also happen if you put two points or if the number starts or end by a point.
 
 > Example:
 >
@@ -74,6 +74,29 @@ Floating numbers can only be in base 10. This error can also happened if you put
 > begin:
 > 	mov @a, 0x2.3 ; not in base 10
 > 	mov @a, 0d12.23.45 ; multiple points
+> 	mov @a, .2, 0., 0d.1 ; starts/end by a point
+> ```
+
+## L007 - Undefined number
+
+After a prefix, you must write a number.
+
+> Example:
+>
+> ```nasm
+> begin:
+> 	mov @a, 0x ; no number after the prefix, so L007 is triggered
+> ```
+
+## L008 - Expected register name
+
+After a `@`, you must writes a register.
+
+> Example:
+>
+> ```nasm
+> begin:
+> 	mov @, 0x1 ; no register after '@', L008 is triggered
 > ```
 
 # Parser
@@ -100,7 +123,7 @@ After a comma, you need an expression.
 > 	mov @a, @b, ; trailing comma is not allowed
 > ```
 
-## P003 - Expected new line after label
+## P003 - Expected new line after the label
 
 You must continue on a new line after a label declaration.
 
@@ -133,7 +156,7 @@ Alignment directive must be followed by a number power of 2.
 
 ## P006 - String in expression
 
-Strings can only appears in the data section, you can however use characters literals as numbers in expressions (`1 + "a"` or `1 + 'a'`).
+Strings can only appear in the data section, you can, however, use characters literals as numbers in expressions (`1 + "a"` or `1 + 'a'`).
 
 > Example:
 >
@@ -145,7 +168,7 @@ Strings can only appears in the data section, you can however use characters lit
 
 ## P007 - Registers not constant
 
-Registers cannot appears in constant expressions. Constants expression are used as displacement, as argument and in the data section.
+Registers cannot appear in constant expressions. Constants expression are used as a displacement, as an argument, and in the data section.
 
 > Example:
 >
